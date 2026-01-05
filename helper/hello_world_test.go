@@ -1,10 +1,27 @@
 package helper
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+)
 
 func TestHelloWorld(t *testing.T){
 	result := HelloWorld("Eja")
 	if result != "Hello Eja"{
-		panic("result is not eja")
+		//jika menggunakan Fail maka kodingan function tetap dilanjutkan, namun jika menggunakan FailNow maka kodingan function akan berhenti dan lanjut ke function selanjutnya
+		//jika menggunakan Error maka menampilkan error dan langsung menggunakan Fail, jika menggunakan Fatal maka menampilkan error dan langsung menggunakan FailNow
+		t.Fatal("harusnya Hello eja tapi ternyata " + result)
 	}
+	fmt.Println("TestHelloWorld passed")
+}
+
+//jika menggunakan assert maka akan memanggil fail
+//jika menggunakan require maka akan memanggil failnow
+func TestHelloWorldAssertion(t *testing.T){ //ini menggunakan library testify
+	result := HelloWorld("Eja")
+	require.Equal(t, "Hello Eja", result, "harusnya Hello eja tapi ternyata " + result)
+	fmt.Println("TestHelloWorldAssortion passed")
+
 }
