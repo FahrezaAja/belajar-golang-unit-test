@@ -2,10 +2,17 @@ package helper
 
 import (
 	"fmt"
+	"runtime"
 	"testing"
 
 	"github.com/stretchr/testify/require"
 )
+
+func TestMain(m *testing.M){
+	fmt.Println("Sebelum Unit Test")
+	m.Run() //eksekusi semua unit test
+	fmt.Println("Setelah Unit Test")
+}
 
 func TestHelloWorld(t *testing.T){
 	result := HelloWorld("Eja")
@@ -24,4 +31,14 @@ func TestHelloWorldAssertion(t *testing.T){ //ini menggunakan library testify
 	require.Equal(t, "Hello Eja", result, "harusnya Hello eja tapi ternyata " + result)
 	fmt.Println("TestHelloWorldAssortion passed")
 
+}
+
+func TestSkip(t *testing.T){
+	if runtime.GOOS == "windows"{
+		t.Skip("Tidak bisa dijalankan di windows")
+	}
+
+	result := HelloWorld("Eja")
+	require.Equal(t, "Hello Eja", result, "Result must be 'Hello eja'")
+	
 }
