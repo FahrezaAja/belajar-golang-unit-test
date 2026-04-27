@@ -42,3 +42,46 @@ func TestSkip(t *testing.T){
 	require.Equal(t, "Hello Eja", result, "Result must be 'Hello eja'")
 	
 }
+
+func TestSubTest(t *testing.T){
+	t.Run("eja", func(t *testing.T){
+		result := HelloWorld("eja")
+		require.Equal(t, "Hello eja", result)
+	})
+
+	t.Run("budi", func(t *testing.T){
+		result := HelloWorld("budi")
+		require.Equal(t, "Hello budi", result)
+	})
+}
+
+func TestTableHelloWordl(t *testing.T) {
+	tests := []struct{
+		name string
+		request string
+		expected string
+	}{
+	{ //jadi kita tidak perlu untuk terus copas dan membuat fungsi berulang, tinggal tambah saja data ke table test ini jika yang di tes sama
+		name: "Eja",
+		request: "Eja",
+		expected: "Hello Eja",
+	},
+	{
+		name: "Budi",
+		request: "Budi",
+		expected: "Hello Budi",
+	},
+	{
+		name: "Joko",
+		request: "Joko",
+		expected: "Hello Joko",
+	},
+
+}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			result := HelloWorld(test.request)
+			require.Equal(t, test.expected, result)
+		})
+	}
+}
